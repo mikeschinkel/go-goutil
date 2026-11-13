@@ -1,0 +1,12 @@
+{
+  "name": "go-goutil",
+  "label": "Go GoUtil",
+  "description": "",
+  "language": "go",
+  "status": "active",
+  "identity": "16f09ab0a259b9c02d5ded732b1ee222955bfb03",
+  "dependencies": [],
+  "documents": {
+    "rules": []
+  }
+}
