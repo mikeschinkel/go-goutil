@@ -101,3 +101,8 @@ statement = "Does not add the go.mod content builder, which is E-2612"
 id = "P18"
 kind = "deliverable"
 statement = "Copied code clears golangci-lint v2.15.0: parser.ParseDir (deprecated in Go 1.25) gives way to a parseGoFiles helper in DetectImportability and ScanProductionImports, os.RemoveAll is checked in a defer, a tagged switch and two merged var declarations"
+
+[[item]]
+id = "P19"
+kind = "deliverable"
+statement = "test/ also covers DetectImportability and ScanProductionImports, the two functions the ParseDir replacement touched"
