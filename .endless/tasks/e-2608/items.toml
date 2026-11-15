@@ -11,9 +11,9 @@ verify = "go build ./... && grep -c replace go.mod | grep -q '^0$'"
 [[item]]
 id = "P2"
 kind = "deliverable"
-statement = "goutil declares no ModulePath type; every former goutil.ModulePath is dt.ModulePath, and IsRoot and LooksPublishable survive as goutil functions over dt.ModulePath unless go-dt provides them"
-verify = "go vet ./... ; grep -L 'type ModulePath' *.go"
-detail = "Needs E-2622 published first."
+statement = "goutil.ModulePath stays goutil's type with IsRoot and LooksPublishable, and gains Parse(string) (ModulePath, error) that validates through x/mod's module.CheckPath"
+verify = "test/ covers a publishable path, a first element without a dot, a /v2 suffix and the invalid /v1 and /v0 suffixes"
+detail = "Mike declined a go-dt ModulePath (E-2622) on 2026-11-14: every known consumer already imports goutil."
 
 [[item]]
 id = "P3"
