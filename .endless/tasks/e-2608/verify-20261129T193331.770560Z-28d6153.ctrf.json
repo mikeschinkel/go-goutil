@@ -1,0 +1,925 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 86,
+      "passed": 86,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1795980804835,
+      "stop": 1795980811768
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/no_nested_modules",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/a_nested_module",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/a_module_two_levels_down_and_one_inside_a_nested_module",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/default_skips_dot-directories",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/default_skips_testdata",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/custom_Skip_replaces_the_default_rule",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModules",
+        "status": "passed",
+        "duration": 10,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModulesSkipGetsRelativePaths",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestFindNestedModulesMissingDir",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestDetectImportability/library_package",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestDetectImportability/only_package_main",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestDetectImportability/package_main_with_an_external_test_package",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestDetectImportability/no_Go_files_falls_back_to_importable",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestDetectImportability",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestScanProductionImports",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestParseModulePath/publishable_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestParseModulePath/v2_suffix",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestParseModulePath/first_element_without_a_dot",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestParseModulePath/v1_suffix",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestParseModulePath/v0_suffix",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestParseModulePath/empty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestParseModulePath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/intra-repo_relative_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/external_relative_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/external_absolute_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/intra-repo_absolute_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/version-only_replace_(not_local)",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/empty_new_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/dot-slash_intra-repo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/replace_resolves_to_repo_root_(child_equals_parent)",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplace",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestClassifyReplaces",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/./foo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/../foo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath//abs/path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/~/home/path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/.",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/..",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/example.com/mod",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/github.com/user/repo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/#00",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestIsLocalPath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/no_findings_returns_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_Breaking_returns_Breaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_Unknown_returns_Unknown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_LikelyCompatible_returns_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_MaybeCompatible_returns_MaybeCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_NoChanges_returns_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_Unspecified_returns_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_wins_over_Unknown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_wins_over_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_first_short-circuits",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Unknown_wins_over_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Unknown_wins_over_MaybeCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/MaybeCompatible_wins_over_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/MaybeCompatible_wins_over_LikelyCompatible_reversed",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/LikelyCompatible_wins_over_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/NoChanges_and_Unspecified_produce_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/LikelyCompatible_does_not_override_MaybeCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_UserReviewedNonBreaking_returns_itself",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/UserReviewedNonBreaking_wins_over_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/MaybeCompatible_wins_over_UserReviewedNonBreaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_wins_over_UserReviewedNonBreaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/full_priority_chain_without_Breaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestUnifyFindings",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/patch_bump_for_compatible_v1.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/major_bump_for_breaking_v1.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/patch_bump_for_compatible_v0.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/minor_bump_for_breaking_v0.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/v0.0.x_compatible_bump",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/invalid_tag_returns_error",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module: ParseModulePath, FindNestedModules, replace classification, importability, import scan, UnifyFindings"
+        }
+      },
+      {
+        "name": "both modules build and vet without go.work",
+        "status": "passed",
+        "duration": 361,
+        "labels": {
+          "check": "both modules build and vet without go.work"
+        }
+      },
+      {
+        "name": "both modules lint clean with golangci-lint v2.15.0",
+        "status": "passed",
+        "duration": 6073,
+        "labels": {
+          "check": "both modules lint clean with golangci-lint v2.15.0"
+        }
+      },
+      {
+        "name": "the package is named goutil at github.com/mikeschinkel/go-goutil",
+        "status": "passed",
+        "duration": 66,
+        "labels": {
+          "check": "the package is named goutil at github.com/mikeschinkel/go-goutil"
+        }
+      },
+      {
+        "name": "go.mod files: Go 1.27.0, go-dt v0.7.2 and dtx v0.3.0, no replace in the root, test/ replaces ..",
+        "status": "passed",
+        "duration": 21,
+        "labels": {
+          "check": "go.mod files: Go 1.27.0, go-dt v0.7.2 and dtx v0.3.0, no replace in the root, test/ replaces .."
+        }
+      },
+      {
+        "name": "no *_test.go beside the code",
+        "status": "passed",
+        "duration": 6,
+        "labels": {
+          "check": "no *_test.go beside the code"
+        }
+      },
+      {
+        "name": "removed API is gone: commit signals, FindRepoRoot, ModuleDirMap.DirPath, the TUI and CLI timeouts",
+        "status": "passed",
+        "duration": 11,
+        "labels": {
+          "check": "removed API is gone: commit signals, FindRepoRoot, ModuleDirMap.DirPath, the TUI and CLI timeouts"
+        }
+      },
+      {
+        "name": "DefaultTimeout remains",
+        "status": "passed",
+        "duration": 43,
+        "labels": {
+          "check": "DefaultTimeout remains"
+        }
+      },
+      {
+        "name": "FindNestedModules runs no git and requires neither go-gitutil nor gomion",
+        "status": "passed",
+        "duration": 7,
+        "labels": {
+          "check": "FindNestedModules runs no git and requires neither go-gitutil nor gomion"
+        }
+      },
+      {
+        "name": "doterr.go differs from go-doterr's only in the package line",
+        "status": "passed",
+        "duration": 11,
+        "labels": {
+          "check": "doterr.go differs from go-doterr's only in the package line"
+        }
+      },
+      {
+        "name": "repo files: LICENSE (MIT), README, AGENTS.md imported by CLAUDE.md, justfile recipes",
+        "status": "passed",
+        "duration": 24,
+        "labels": {
+          "check": "repo files: LICENSE (MIT), README, AGENTS.md imported by CLAUDE.md, justfile recipes"
+        }
+      },
+      {
+        "name": ".gitignore lists go.work, go.work.sum and /bin/",
+        "status": "passed",
+        "duration": 8,
+        "labels": {
+          "check": ".gitignore lists go.work, go.work.sum and /bin/"
+        }
+      },
+      {
+        "name": "workflows are gomion-generated, test the root and test/ modules, and release notes exclude .endless",
+        "status": "passed",
+        "duration": 12,
+        "labels": {
+          "check": "workflows are gomion-generated, test the root and test/ modules, and release notes exclude .endless"
+        }
+      }
+    ]
+  }
+}
