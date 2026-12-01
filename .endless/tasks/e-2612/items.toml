@@ -38,3 +38,8 @@ statement = "Does not read or write files"
 id = "P7"
 kind = "deliverable"
 statement = "goutil has a function that groups a set of modules (module path, directory, requires) into dependency levels, counting only requires within the set, and returns an error naming the modules of any cycle"
+
+[[item]]
+id = "P8"
+kind = "deliverable"
+statement = "test/ covers level ordering for a single module, a chain, a diamond, requires outside the set being ignored, and a cycle"
