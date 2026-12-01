@@ -32,7 +32,7 @@ statement = "Does not change gomion's fixtures; gomion adopts the builder in its
 [[item]]
 id = "P6"
 kind = "exclusion"
-statement = "Does not read or write files"
+statement = "The go.mod builder reads and writes no files"
 
 [[item]]
 id = "P7"
