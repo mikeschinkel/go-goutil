@@ -32,14 +32,25 @@ Pre-1.0 and **subject to change**. Paths throughout use the domain types from
   `dir` and returns their directories relative to it. It runs no git. By
   default it skips dot-directories and `testdata`; `FindNestedModulesArgs.Skip`
   replaces that rule.
+- `OrderModuleLevels(modules)` groups a set of `LevelModule`s (path,
+  directory and requires) into dependency levels: level 0 requires no other
+  module in the set, and any other module sits one level above the highest
+  module in the set it requires. Requires outside the set do not count, and a
+  cycle is an `ErrModuleCycle` error naming its modules.
+- `NewGoMod(modPath, GoModArgs{...})` holds a go.mod's module path, go
+  version, requires and replaces, and `Bytes`/`String` render the text as
+  x/mod's modfile formats it. An empty `GoVersion` uses
+  `DefaultGoModGoVersion`. It does no I/O, which suits test fixtures.
 - `ClassifyReplace` and `ClassifyReplaces` sort replace directives into
   intra-repo and external ones; `Module.IntraRepoReplaces` and
   `Module.ExternalReplaces` apply them to a loaded module.
 - `RaiseGoDirective` raises a go.mod's `go` directive.
 - `DetectImportability` reports whether a module is importable or a command,
-  from its package clauses and then its directory name.
-- `ScanProductionImports` lists the imports of a module's non-test files,
-  stopping at nested modules.
+  from the package clauses of the files `build.Default` would build, and then
+  its directory name.
+- `ScanProductionImports` lists the imports of a module's non-test files that
+  build on any GOOS/GOARCH pair the toolchain supports, stopping at nested
+  modules.
 - `ModuleInfo`, `ModuleDirMap` and `ModuleMapByModulePath` hold modules found
   across a repository.
 

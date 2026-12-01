@@ -1,0 +1,43 @@
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2612 and records what was true when E-2612
+# landed. Edit it only if you ARE E-2612. If your change breaks a check
+# here, leave it alone — see .endless/tasks/CLAUDE.md.
+schema = 1
+task   = "E-2612"
+
+[[check]]
+name   = "test/ module: go.mod builder, level ordering, build-constraint file selection, and the existing suite"
+runner = "gotest"
+dir    = "test"
+paths  = ["./..."]
+
+[[check]]
+name = "both modules build and vet without go.work"
+sh   = "GOWORK=off go build ./... && GOWORK=off go vet ./... && cd test && GOWORK=off go vet ./..."
+
+[[check]]
+name         = "both modules lint clean with golangci-lint v2.15.0"
+sh           = "GOWORK=off go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./... 2>&1 && cd test && GOWORK=off go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./... 2>&1"
+not_contains = "issues:"
+
+[[check]]
+name     = "the new API is exported: NewGoMod, GoModArgs, DefaultGoModGoVersion, OrderModuleLevels, LevelModule"
+sh       = "for s in NewGoMod GoModArgs DefaultGoModGoVersion OrderModuleLevels LevelModule ErrModuleCycle; do GOWORK=off go doc . $s >/dev/null 2>&1 && echo ok-$s; done | tr '\\n' ' '"
+equals   = "ok-NewGoMod ok-GoModArgs ok-DefaultGoModGoVersion ok-OrderModuleLevels ok-LevelModule ok-ErrModuleCycle "
+
+[[check]]
+name = "the go.mod builder reads and writes no files"
+sh   = "! grep -nE '\"os\"|ReadFile|WriteFile|Create\\(' gomod.go"
+
+[[check]]
+name = "the name-only parseGoFiles is gone and file selection uses go/build"
+sh   = "test ! -e parse_go_files.go && grep -q 'build.Default.MatchFile' importability.go && grep -q 'go\", \"tool\", \"dist\", \"list\"' production_imports.go"
+
+[[check]]
+name = "verify.go's temp-directory cleanup combines os.RemoveAll's error"
+sh   = "grep -q 'err = CombineErrs(\\[\\]error{err, os.RemoveAll(tmpDir)})' verify.go"
+
+[[check]]
+name   = "against gomion's gommod/goutils, only the intended files differ (package line ignored)"
+sh     = "G=\"$(git rev-parse --path-format=absolute --git-common-dir)/../../../gomion/gommod/goutils\"; test -d \"$G\" || { echo \"no gomion goutils at $G\"; exit 1; }; T=$(mktemp -d); for f in $(cd \"$G\" && ls *.go) $(ls *.go); do if [ ! -f \"$G/$f\" ]; then echo \"only-here:$f\"; elif [ ! -f \"$f\" ]; then echo \"only-gomion:$f\"; else grep -v '^package ' \"$G/$f\" > \"$T/a\"; grep -v '^package ' \"$f\" > \"$T/b\"; cmp -s \"$T/a\" \"$T/b\" && continue;  echo \"differs:$f\"; fi; done | LC_ALL=C sort -u | tr '\\n' ' '"
+equals = "differs:api_compat.go differs:errors.go differs:module.go differs:production_imports.go differs:types.go differs:verify.go differs:verify_types.go only-gomion:commit_signals.go only-gomion:util.go only-gomion:verify_settings.go only-here:find_nested_modules.go only-here:gomod.go only-here:module_levels.go "

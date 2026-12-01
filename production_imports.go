@@ -1,11 +1,16 @@
 package goutil
 
 import (
+	"encoding/json"
+	"go/ast"
+	"go/build"
 	"go/parser"
 	"go/token"
 	"io/fs"
+	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"github.com/mikeschinkel/go-dt"
 )
@@ -36,11 +41,15 @@ end:
 
 // ScanProductionImports walks moduleDir recursively, parsing non-test .go files
 // with ImportsOnly mode, and collects all import paths into a ProductionImports.
+// A file counts when its build constraints match any GOOS/GOARCH pair the go
+// toolchain supports, so an import found only in an OS- or arch-specific file
+// is still collected.
 // Skips vendor/, testdata/, .git/, node_modules/, and sub-module boundaries
 // (directories containing their own go.mod).
 func ScanProductionImports(moduleDir dt.DirPath) (pi *ProductionImports, err error) {
 	var fset *token.FileSet
 	var dirs map[string][]string // dir -> list of non-test .go filenames
+	var ctxs []build.Context
 
 	pi = &ProductionImports{
 		Paths: make(map[string]struct{}),
@@ -96,9 +105,14 @@ func ScanProductionImports(moduleDir dt.DirPath) (pi *ProductionImports, err err
 		goto end
 	}
 
+	ctxs, err = platformBuildContexts()
+	if err != nil {
+		goto end
+	}
+
 	// Parse each directory's non-test .go files for imports
 	for dir, files := range dirs {
-		err = collectImportsFromDir(fset, dir, files, pi.Paths)
+		err = collectImportsFromDir(fset, ctxs, dir, files, pi.Paths)
 		if err != nil {
 			goto end
 		}
@@ -108,28 +122,28 @@ end:
 	return pi, err
 }
 
-// collectImportsFromDir parses the given .go files in dir and adds their
-// import paths to the imports map.
-func collectImportsFromDir(fset *token.FileSet, dir string, filenames []string, imports map[string]struct{}) (err error) {
-	var keep func(name string) bool
-
-	// Build a filter that only accepts our specific filenames
-	nameSet := make(map[string]struct{}, len(filenames))
+// collectImportsFromDir parses each of the given .go files in dir whose build
+// constraints match at least one of ctxs and adds its import paths to the
+// imports map.
+func collectImportsFromDir(fset *token.FileSet, ctxs []build.Context, dir string, filenames []string, imports map[string]struct{}) (err error) {
 	for _, name := range filenames {
-		nameSet[name] = struct{}{}
-	}
-	keep = func(name string) bool {
-		_, ok := nameSet[name]
-		return ok
-	}
+		var match bool
+		var file *ast.File
 
-	files, parseErr := parseGoFiles(fset, dir, keep, parser.ImportsOnly)
-	if parseErr != nil {
-		err = NewErr(ErrImportScan, "dir", dir, parseErr)
-		goto end
-	}
+		match, err = matchesAnyContext(ctxs, dir, name)
+		if err != nil {
+			err = NewErr(ErrImportScan, "dir", dir, "file", name, err)
+			goto end
+		}
+		if !match {
+			continue
+		}
 
-	for _, file := range files {
+		file, err = parser.ParseFile(fset, filepath.Join(dir, name), nil, parser.ImportsOnly)
+		if err != nil {
+			err = NewErr(ErrImportScan, "dir", dir, "file", name, err)
+			goto end
+		}
 		for _, imp := range file.Imports {
 			// imp.Path.Value is quoted, e.g. `"fmt"` — trim quotes
 			importPath := strings.Trim(imp.Path.Value, `"`)
@@ -140,3 +154,49 @@ func collectImportsFromDir(fset *token.FileSet, dir string, filenames []string, 
 end:
 	return err
 }
+
+// matchesAnyContext reports whether the file name in dir would be built under
+// at least one of ctxs.
+func matchesAnyContext(ctxs []build.Context, dir, name string) (match bool, err error) {
+	for _, ctx := range ctxs {
+		match, err = ctx.MatchFile(dir, name)
+		if err != nil || match {
+			goto end
+		}
+	}
+end:
+	return match, err
+}
+
+// platformBuildContexts returns a build.Context for every GOOS/GOARCH pair
+// that `go tool dist list` prints, with cgo enabled where the pair supports it.
+// The list is read once per process.
+var platformBuildContexts = sync.OnceValues(func() (ctxs []build.Context, err error) {
+	var out []byte
+	var platforms []struct {
+		GOOS         string
+		GOARCH       string
+		CgoSupported bool
+	}
+
+	out, err = exec.Command("go", "tool", "dist", "list", "-json").Output()
+	if err != nil {
+		err = NewErr(ErrImportScan, "operation", "go_tool_dist_list", err)
+		goto end
+	}
+	err = json.Unmarshal(out, &platforms)
+	if err != nil {
+		err = NewErr(ErrImportScan, "operation", "parse_go_tool_dist_list", err)
+		goto end
+	}
+	ctxs = make([]build.Context, len(platforms))
+	for i, p := range platforms {
+		ctxs[i] = build.Default
+		ctxs[i].GOOS = p.GOOS
+		ctxs[i].GOARCH = p.GOARCH
+		ctxs[i].CgoEnabled = p.CgoSupported
+	}
+
+end:
+	return ctxs, err
+})

@@ -420,7 +420,9 @@ func checkBuildCacheCanary(canaryDir dt.DirPath, onOutputLine func(string, strin
 		if err != nil {
 			goto end
 		}
-		defer func() { _ = os.RemoveAll(tmpDir) }()
+		defer func() {
+			err = CombineErrs([]error{err, os.RemoveAll(tmpDir)})
+		}()
 		canaryDir = dt.DirPath(tmpDir)
 	}
 

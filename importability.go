@@ -2,8 +2,10 @@ package goutil
 
 import (
 	"go/ast"
+	"go/build"
 	"go/parser"
 	"go/token"
+	"os"
 	"path/filepath"
 	"strings"
 
@@ -78,35 +80,58 @@ end:
 }
 
 // detectByAST checks if all .go files in the module root directory declare package main.
-// Returns NonImportable if ALL non-test .go files declare package main.
-// Returns Importable if ANY non-test .go file declares a non-main package.
+// It considers only the non-test .go files whose build constraints match
+// build.Default, so a file excluded by a tag such as `ignore` does not count.
+// Returns NonImportable if ALL such files declare package main.
+// Returns Importable if ANY such file declares a non-main package.
 // Returns ImportabilityUnknown if no .go files found or on error.
-func detectByAST(moduleDir dt.DirPath) Importability {
+func detectByAST(moduleDir dt.DirPath) (result Importability) {
 	var fset *token.FileSet
-	var files []*ast.File
+	var entries []os.DirEntry
 	var err error
+	var hasGoFiles bool
+
+	result = ImportabilityUnknown
+	entries, err = os.ReadDir(string(moduleDir))
+	if err != nil {
+		goto end
+	}
 
 	fset = token.NewFileSet()
-	files, err = parseGoFiles(fset, string(moduleDir), func(name string) bool {
-		// Skip test files
-		return !strings.HasSuffix(name, "_test.go")
-	}, parser.PackageClauseOnly)
-	if err != nil {
-		return ImportabilityUnknown
-	}
+	for _, entry := range entries {
+		var match bool
+		var file *ast.File
 
-	if len(files) == 0 {
-		return ImportabilityUnknown
-	}
-
-	// Check if all files declare package main
-	for _, file := range files {
+		name := entry.Name()
+		if entry.IsDir() || !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") {
+			continue
+		}
+		match, err = build.Default.MatchFile(string(moduleDir), name)
+		if err != nil {
+			result = ImportabilityUnknown
+			goto end
+		}
+		if !match {
+			continue
+		}
+		file, err = parser.ParseFile(fset, filepath.Join(string(moduleDir), name), nil, parser.PackageClauseOnly)
+		if err != nil {
+			result = ImportabilityUnknown
+			goto end
+		}
+		hasGoFiles = true
 		if file.Name.Name != "main" {
-			return Importable
+			result = Importable
+			goto end
 		}
 	}
 
-	return NonImportable
+	if hasGoFiles {
+		result = NonImportable
+	}
+
+end:
+	return result
 }
 
 // detectByDirName checks if the module directory name matches non-importable conventions.

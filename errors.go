@@ -19,11 +19,13 @@ var (
 
 // Module errors
 var (
-	ErrModuleNotFound    = errors.New("module not found")
-	ErrInvalidModule     = errors.New("invalid module")
-	ErrInvalidModulePath = errors.New("invalid module path")
-	ErrNestedModuleWalk  = errors.New("nested module walk failed")
-	ErrImportScan        = errors.New("import scan failed")
+	ErrModuleNotFound      = errors.New("module not found")
+	ErrInvalidModule       = errors.New("invalid module")
+	ErrInvalidModulePath   = errors.New("invalid module path")
+	ErrNestedModuleWalk    = errors.New("nested module walk failed")
+	ErrImportScan          = errors.New("import scan failed")
+	ErrModuleCycle         = errors.New("module requires form a cycle")
+	ErrDuplicateModulePath = errors.New("duplicate module path")
 )
 
 // Replace directive errors
