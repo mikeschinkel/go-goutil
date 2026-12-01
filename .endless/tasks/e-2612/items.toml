@@ -33,3 +33,8 @@ statement = "Does not change gomion's fixtures; gomion adopts the builder in its
 id = "P6"
 kind = "exclusion"
 statement = "Does not read or write files"
+
+[[item]]
+id = "P7"
+kind = "deliverable"
+statement = "goutil has a function that groups a set of modules (module path, directory, requires) into dependency levels, counting only requires within the set, and returns an error naming the modules of any cycle"
