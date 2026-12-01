@@ -1,7 +1,7 @@
 {
   "name": "go-goutil",
   "label": "Go GoUtil",
-  "description": "",
+  "description": "Go package with functionality for working with Go source code",
   "language": "go",
   "status": "active",
   "identity": "16f09ab0a259b9c02d5ded732b1ee222955bfb03",
