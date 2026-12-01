@@ -58,3 +58,9 @@ statement = "test/ carries gomion's production_imports_test.go cases, including 
 id = "P11"
 kind = "deliverable"
 statement = "The verify temp-directory cleanup returns its os.RemoveAll error combined with the run's error, as gomion's goutils does since E-2640"
+
+[[item]]
+id = "P12"
+kind = "deliverable"
+statement = "Diffing go-goutil against gomion's gommod/goutils at the end shows only the differences E-2608 and this task intended"
+verify = "a file-by-file diff ignoring the package line"
