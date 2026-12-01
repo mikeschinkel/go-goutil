@@ -1,0 +1,1 @@
+Folded into E-2612 so go-goutil reaches its first tag in one task (Mike, 2026-12-01, per ED-1550).
