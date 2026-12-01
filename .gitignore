@@ -4,3 +4,14 @@
 .endless/logs/
 .endless/worktree.json
 .endless/worktree.lock
+
+# Go workspace file: local development only; CI runs with GOWORK=off
+go.work
+go.work.sum
+
+# Built binaries
+/bin/
+
+# Test artifacts
+*.test
+coverage.txt
