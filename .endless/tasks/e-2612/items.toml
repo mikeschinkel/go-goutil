@@ -48,3 +48,8 @@ statement = "test/ covers level ordering for a single module, a chain, a diamond
 id = "P9"
 kind = "deliverable"
 statement = "DetectImportability and ScanProductionImports choose files with go/build matching as gomion's goutils does since E-2640: build.Default for importability, every GOOS/GOARCH pair the toolchain supports for production imports"
+
+[[item]]
+id = "P10"
+kind = "deliverable"
+statement = "test/ carries gomion's production_imports_test.go cases, including a file excluded by a build constraint and an import found only in an OS-specific file"
