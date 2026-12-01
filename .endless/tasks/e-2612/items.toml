@@ -43,3 +43,8 @@ statement = "goutil has a function that groups a set of modules (module path, di
 id = "P8"
 kind = "deliverable"
 statement = "test/ covers level ordering for a single module, a chain, a diamond, requires outside the set being ignored, and a cycle"
+
+[[item]]
+id = "P9"
+kind = "deliverable"
+statement = "DetectImportability and ScanProductionImports choose files with go/build matching as gomion's goutils does since E-2640: build.Default for importability, every GOOS/GOARCH pair the toolchain supports for production imports"
