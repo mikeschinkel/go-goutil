@@ -53,3 +53,8 @@ statement = "DetectImportability and ScanProductionImports choose files with go/
 id = "P10"
 kind = "deliverable"
 statement = "test/ carries gomion's production_imports_test.go cases, including a file excluded by a build constraint and an import found only in an OS-specific file"
+
+[[item]]
+id = "P11"
+kind = "deliverable"
+statement = "The verify temp-directory cleanup returns its os.RemoveAll error combined with the run's error, as gomion's goutils does since E-2640"
