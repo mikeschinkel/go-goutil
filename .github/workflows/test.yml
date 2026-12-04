@@ -4,7 +4,8 @@ name: Test
 
 # A push or pull request that changes only files CI never reads, such as
 # Endless's own under .endless/, skips CI. The Release workflow's gate skips
-# the same paths when it looks for this workflow's run.
+# the same paths when it looks for this workflow's run. It can also be run
+# by hand, for a branch's tip.
 on:
   workflow_dispatch:
   push:

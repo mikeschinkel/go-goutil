@@ -145,8 +145,11 @@ jobs:
           echo "Previous tag: ${PREV_TAG:-none (first release)}"
 
   # The Test workflow runs the tests; a release only checks that it passed.
-  # Commits that change only ignored paths never trigger the Test workflow,
-  # so the gate looks past them to the newest commit that did.
+  # A push runs it only at the push's tip, and commits that change only
+  # ignored paths never trigger it, so the gate finds SHA, the newest commit
+  # that changes a path the Test workflow runs for, and accepts a passing run
+  # at SHA or at any later commit through the released one whose files match
+  # SHA's outside the ignored paths.
   gate:
     name: Require a Passing Test Run
     needs: prepare
@@ -167,27 +170,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          SHA=$(git log -1 --format=%H "$GITHUB_SHA" -- . ':(exclude).endless')
+          TESTED=(-- . ':(exclude).endless')
+          SHA=$(git log -1 --format=%H "$GITHUB_SHA" "${TESTED[@]}")
           if [ -z "$SHA" ]; then
             echo "::error::No commit at or before $GITHUB_SHA changes a path the Test workflow runs for"
             exit 1
           fi
           if [ "$SHA" != "$GITHUB_SHA" ]; then
-            echo "$GITHUB_SHA changes only ignored paths; checking $SHA"
+            echo "$GITHUB_SHA changes only ignored paths; checking $SHA and the commits after it"
           fi
-          RUNS=$(gh run list --workflow test.yml --commit "$SHA" --limit 100 \
-            --json databaseId,status,conclusion,url)
-          PASSED=$(jq -r 'map(select(.conclusion == "success")) | .[0].url // empty' <<<"$RUNS")
-          if [ -n "$PASSED" ]; then
-            echo "The Test workflow passed for $SHA: $PASSED"
-            exit 0
-          fi
-          # Newest first, so this is the latest run
-          LATEST=$(jq -r '.[0] | select(.) | "\(.url) (\(if .status == "completed" then .conclusion else .status end))"' <<<"$RUNS")
+          CHECKED=()
+          LATEST=""
+          # Newest first, from the released commit back to SHA
+          for C in $(git rev-list "$GITHUB_SHA" "^$SHA") "$SHA"; do
+            # A merge can bring in a commit that changes tested paths
+            if ! git diff --quiet "$SHA" "$C" "${TESTED[@]}"; then
+              continue
+            fi
+            CHECKED+=("$C")
+            RUNS=$(gh run list --workflow test.yml --commit "$C" --limit 100 \
+              --json databaseId,status,conclusion,url)
+            PASSED=$(jq -r 'map(select(.conclusion == "success")) | .[0].url // empty' <<<"$RUNS")
+            if [ -n "$PASSED" ]; then
+              echo "The Test workflow passed for $C: $PASSED"
+              exit 0
+            fi
+            if [ -z "$LATEST" ]; then
+              # Newest first, so this is the commit's latest run
+              LATEST=$(jq -r --arg c "$C" '.[0] | select(.) | "\(.url) (\(if .status == "completed" then .conclusion else .status end)) for \($c)"' <<<"$RUNS")
+            fi
+          done
           if [ -z "$LATEST" ]; then
-            echo "::error::The Test workflow has no run for commit $SHA"
+            echo "::error::The Test workflow has no run for commits ${CHECKED[*]}"
           else
-            echo "::error::The Test workflow has not passed for commit $SHA; its latest run is $LATEST"
+            echo "::error::The Test workflow has not passed for commits ${CHECKED[*]}; its latest run is $LATEST"
           fi
           exit 1
 
