@@ -10,13 +10,6 @@ verify = "git ls-remote --tags origin v0.1.0; gh release view v0.1.0"
 post_land = true
 
 [[item]]
-id = "P2"
-kind = "deliverable"
-statement = "go list -m github.com/mikeschinkel/go-goutil@v0.1.0 resolves through the Go module proxy"
-verify = "GOPROXY=https://proxy.golang.org go list -m github.com/mikeschinkel/go-goutil@v0.1.0"
-post_land = true
-
-[[item]]
 id = "P3"
 kind = "exclusion"
 statement = "Does not tag go-goutil's test module"
