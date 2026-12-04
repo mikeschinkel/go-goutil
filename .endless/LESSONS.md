@@ -36,3 +36,7 @@ While working E-2612 (go-goutil), Mike asked whether a 'release' task type had l
 ### [2026-12-04] A release plan needs no module-proxy resolution check
 Situation: E-2739, releasing go-goutil v0.1.0. Its approved plan had P2, 'go list -m ...@v0.1.0 resolves through the Go module proxy', which I marked post-land alongside P1 (the tag and GitHub release). Mike said P2 is over-engineering and unnecessary, so it was withdrawn. Reason, as I understand it: the Release workflow creating the tag and release (P1) is the deliverable; the proxy fetching a pushed tag is Go's own behavior, not something this release produces. Scope: said about this release's plan item; ask before treating it as a rule for every release plan.
 - **Project**: go-goutil
+
+### [2026-12-04] gh 403 from a personal access token: unset GH_TOKEN/GITHUB_TOKEN to use the keychain login
+Situation: E-2739, releasing go-goutil v0.1.0. 'gh workflow run release.yml' failed with 'HTTP 403: Resource not accessible by personal access token', and I asked Mike to run it himself. Mike said the fix is to clear the token environment variables so gh falls back to its keychain login, e.g. 'env -u GH_TOKEN -u GITHUB_TOKEN gh workflow run ...'. Reason: the env token lacks the scope; the keychain credential has it. Scope: said about this gh 403; try it before handing a gh command to Mike when gh refuses with a token permission error.
+- **Project**: go-goutil
