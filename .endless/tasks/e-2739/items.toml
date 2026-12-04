@@ -25,3 +25,8 @@ statement = "Does not tag go-goutil's test module"
 id = "P4"
 kind = "exclusion"
 statement = "Does not change go-goutil code"
+
+[[item]]
+id = "P5"
+kind = "deliverable"
+statement = "go-goutil's Test workflow accepts workflow_dispatch, so a push carrying only that change gives the Release gate a passing Test run at the commit it checks"
