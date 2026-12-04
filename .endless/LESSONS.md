@@ -32,3 +32,7 @@ In E-2608 (go-goutil), the only item left was P11: the GitHub workflows gomion g
 ### [2026-12-01] Don't report on another session's task status or open questions
 While working E-2612 (go-goutil), Mike asked whether a 'release' task type had landed. I found E-2687 in the endless project and then explained its open questions EQ-357/358/360, which belong to E-2687's own claiming session. Mike: it is not my place to reach into another session's status; that session will ask him about them anyway, so my summary only doubled the attention he has to spend. When another session's task is relevant, say whether it has landed and what it blocks, and stop there.
 - **Project**: go-goutil
+
+### [2026-12-04] A release plan needs no module-proxy resolution check
+Situation: E-2739, releasing go-goutil v0.1.0. Its approved plan had P2, 'go list -m ...@v0.1.0 resolves through the Go module proxy', which I marked post-land alongside P1 (the tag and GitHub release). Mike said P2 is over-engineering and unnecessary, so it was withdrawn. Reason, as I understand it: the Release workflow creating the tag and release (P1) is the deliverable; the proxy fetching a pushed tag is Go's own behavior, not something this release produces. Scope: said about this release's plan item; ask before treating it as a rule for every release plan.
+- **Project**: go-goutil
