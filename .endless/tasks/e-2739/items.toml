@@ -23,3 +23,8 @@ statement = "Does not change go-goutil code"
 id = "P5"
 kind = "deliverable"
 statement = "go-goutil's Test workflow accepts workflow_dispatch, so a push carrying only that change gives the Release gate a passing Test run at the commit it checks"
+
+[[item]]
+id = "P6"
+kind = "deliverable"
+statement = "go-goutil's release.yml and test.yml are regenerated from gomion's templates at dc68182, so the Release gate accepts a passing Test run at a later .endless-only commit"
