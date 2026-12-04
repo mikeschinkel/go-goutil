@@ -7,6 +7,7 @@ id = "P1"
 kind = "deliverable"
 statement = "go-goutil's root module is tagged v0.1.0 by its Release workflow, at origin/main as it stands when the release runs"
 verify = "git ls-remote --tags origin v0.1.0; gh release view v0.1.0"
+post_land = true
 
 [[item]]
 id = "P2"
