@@ -1,0 +1,1067 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 97,
+      "passed": 97,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1796385878604,
+      "stop": 1796385879046
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/no_nested_modules",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/a_nested_module",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/a_module_two_levels_down_and_one_inside_a_nested_module",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/default_skips_dot-directories",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/default_skips_testdata",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModules/custom_Skip_replaces_the_default_rule",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModules",
+        "status": "passed",
+        "duration": 10,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModulesSkipGetsRelativePaths",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestFindNestedModulesMissingDir",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestDetectImportability/library_package",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestDetectImportability/only_package_main",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestDetectImportability/package_main_with_an_external_test_package",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestDetectImportability/no_Go_files_falls_back_to_importable",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestDetectImportability",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestScanProductionImports",
+        "status": "passed",
+        "duration": 10,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestNewGoMod_RootOnlyGolden",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestNewGoMod_RoundTrip/empty_requires_and_replaces",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestNewGoMod_RoundTrip/requires,_one_indirect",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestNewGoMod_RoundTrip/replace_to_a_local_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestNewGoMod_RoundTrip/versioned_replace_to_another_module",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestNewGoMod_RoundTrip",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestNewGoMod_InvalidGoVersion",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels/empty_set",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels/single_module",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels/chain",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels/diamond,_with_a_shortcut_that_does_not_lower_the_top's_level",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels/requires_outside_the_set_are_ignored",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels_CarriesDir",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels_Cycle",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestOrderModuleLevels_DuplicatePath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestParseModulePath/publishable_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestParseModulePath/v2_suffix",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestParseModulePath/first_element_without_a_dot",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestParseModulePath/v1_suffix",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestParseModulePath/v0_suffix",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestParseModulePath/empty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestParseModulePath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestScanProductionImports_FindsOSSpecificImport",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestDetectImportability_IgnoresExcludedFiles",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/intra-repo_relative_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/external_relative_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/external_absolute_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/intra-repo_absolute_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/version-only_replace_(not_local)",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/empty_new_path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/dot-slash_intra-repo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace/replace_resolves_to_repo_root_(child_equals_parent)",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplace",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestClassifyReplaces",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/./foo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/../foo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath//abs/path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/~/home/path",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/.",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/..",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/example.com/mod",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/github.com/user/repo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath/#00",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestIsLocalPath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/no_findings_returns_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_Breaking_returns_Breaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_Unknown_returns_Unknown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_LikelyCompatible_returns_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_MaybeCompatible_returns_MaybeCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_NoChanges_returns_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_Unspecified_returns_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_wins_over_Unknown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_wins_over_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_first_short-circuits",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Unknown_wins_over_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Unknown_wins_over_MaybeCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/MaybeCompatible_wins_over_LikelyCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/MaybeCompatible_wins_over_LikelyCompatible_reversed",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/LikelyCompatible_wins_over_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/NoChanges_and_Unspecified_produce_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/LikelyCompatible_does_not_override_MaybeCompatible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/single_UserReviewedNonBreaking_returns_itself",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/UserReviewedNonBreaking_wins_over_NoChanges",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/MaybeCompatible_wins_over_UserReviewedNonBreaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/Breaking_wins_over_UserReviewedNonBreaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings/full_priority_chain_without_Breaking",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestUnifyFindings",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/patch_bump_for_compatible_v1.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/major_bump_for_breaking_v1.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/patch_bump_for_compatible_v0.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/minor_bump_for_breaking_v0.x",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/v0.0.x_compatible_bump",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions/invalid_tag_returns_error",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "TestSuggestNextVersions",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-goutil/test"
+        ],
+        "labels": {
+          "check": "test/ module passes, as the Release gate's Test run will see it"
+        }
+      },
+      {
+        "name": "the root go.mod is publishable: no replace, the module path the Release workflow expects",
+        "status": "passed",
+        "duration": 7,
+        "labels": {
+          "check": "the root go.mod is publishable: no replace, the module path the Release workflow expects"
+        }
+      },
+      {
+        "name": "test.yml can be run by hand",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "test.yml can be run by hand"
+        }
+      },
+      {
+        "name": "release.yml's gate walks from the released commit back to the newest tested one (gomion E-2741)",
+        "status": "passed",
+        "duration": 6,
+        "labels": {
+          "check": "release.yml's gate walks from the released commit back to the newest tested one (gomion E-2741)"
+        }
+      },
+      {
+        "name": "release.yml no longer checks only the one resolved commit",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "release.yml no longer checks only the one resolved commit"
+        }
+      },
+      {
+        "name": "both workflows still say gomion generated them",
+        "status": "passed",
+        "duration": 7,
+        "labels": {
+          "check": "both workflows still say gomion generated them"
+        }
+      }
+    ]
+  }
+}
