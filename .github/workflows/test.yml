@@ -6,6 +6,7 @@ name: Test
 # Endless's own under .endless/, skips CI. The Release workflow's gate skips
 # the same paths when it looks for this workflow's run.
 on:
+  workflow_dispatch:
   push:
     branches: [ main, dev ]
     paths-ignore: [ '.endless/**' ]
