@@ -14,6 +14,7 @@ id = "P2"
 kind = "deliverable"
 statement = "go list -m github.com/mikeschinkel/go-goutil@v0.1.0 resolves through the Go module proxy"
 verify = "GOPROXY=https://proxy.golang.org go list -m github.com/mikeschinkel/go-goutil@v0.1.0"
+post_land = true
 
 [[item]]
 id = "P3"
